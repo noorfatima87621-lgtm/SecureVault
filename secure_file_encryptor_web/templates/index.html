@@ -1,0 +1,127 @@
+{% macro ic(n) %}<svg class="i"><use href="#{{n}}"/></svg>{% endmacro %}
+{% macro tool(mode) %}
+<div class="card tool" data-mode="{{mode}}">
+  <div class="dz" tabindex="0">
+    <div class="ico">{{ ic('upload') }}</div>
+    <h3>Drag &amp; drop {{ 'a file here' if mode=='encrypt' else 'an encrypted (.enc) file here' }}</h3>
+    <p>or</p><br><span class="btn">Browse {{ 'Files' if mode=='encrypt' else 'Encrypted File' }}</span>
+    <input type="file" hidden>
+  </div>
+  <div class="finfo"><div class="ico">{{ ic('file') }}</div><div><b class="fn"></b><span class="fm"></span></div></div>
+  <label for="pw-{{mode}}">Password</label>
+  <div class="field"><input class="inp pw" id="pw-{{mode}}" type="password" autocomplete="off" placeholder="Enter password"><button type="button" class="ib eye" aria-label="Show password">{{ ic('eye') }}</button></div>
+  {% if mode=='encrypt' %}<div class="meter"><i></i></div><div class="st" style="height:18px;font-size:12px"></div>{% endif %}
+  <div style="margin-top:20px"><button class="btn pri go" type="button">{{ ic('lock' if mode=='encrypt' else 'unlock') }}<span>{{ 'Encrypt File' if mode=='encrypt' else 'Decrypt File' }}</span></button></div>
+  <div class="prog"><i></i></div>
+  <div class="res"><div class="m"></div><a class="btn pri dl">{{ ic('download') }}<span>{{ 'Download Encrypted File' if mode=='encrypt' else 'Download Original File' }}</span></a></div>
+</div>
+{% endmacro %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{{ title }} - SecureVault</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+<script>try{var t=localStorage.getItem("sv-theme")||"light";if(t=="system")t=matchMedia("(prefers-color-scheme:dark)").matches?"dark":"light";document.documentElement.dataset.theme=t;if(localStorage.getItem("sv-col")=="1")document.documentElement.classList.add("c0")}catch(e){}</script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute"><defs>
+<symbol id="shield" viewBox="0 0 24 24"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.5 3.8 17 5 19 5a1 1 0 0 1 1 1z"/></symbol>
+<symbol id="dashboard" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/></symbol>
+<symbol id="lock" viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></symbol>
+<symbol id="unlock" viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 9.9-1"/></symbol>
+<symbol id="history" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7L3 8M3 3v5h5M12 7v5l4 2"/></symbol>
+<symbol id="settings" viewBox="0 0 24 24"><path d="M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M1 14h6M9 8h6M17 16h6"/></symbol>
+<symbol id="security" viewBox="0 0 24 24"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.5 3.8 17 5 19 5a1 1 0 0 1 1 1zM9 12l2 2 4-4"/></symbol>
+<symbol id="upload" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M17 8l-5-5-5 5M12 3v12"/></symbol>
+<symbol id="download" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></symbol>
+<symbol id="eye" viewBox="0 0 24 24"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></symbol>
+<symbol id="eyeoff" viewBox="0 0 24 24"><path d="M9.9 4.2A10 10 0 0 1 12 5c6.5 0 10 7 10 7a17 17 0 0 1-2.2 3.2M6.6 6.6A17 17 0 0 0 2 12s3.5 7 10 7a10 10 0 0 0 5.4-1.6M2 2l20 20"/></symbol>
+<symbol id="menu" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></symbol>
+<symbol id="search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></symbol>
+<symbol id="trash" viewBox="0 0 24 24"><path d="M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6"/></symbol>
+<symbol id="file" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8zM14 2v6h6"/></symbol>
+</defs></svg>
+
+<aside class="side">
+  <div class="brand"><div class="logo"><svg class="i" style="color:#fff"><use href="#shield"/></svg></div><span class="lbl">SecureVault</span></div>
+  <nav class="nav">
+    {% for k,v in pages.items() %}<a href="/{{k if k!='dashboard' else ''}}" class="{{'on' if k==page}}" title="{{v}}">{{ ic({'dashboard':'dashboard','encrypt':'lock','decrypt':'unlock','history':'history','security':'security','settings':'settings'}[k]) }}<span class="lbl">{{v}}</span></a>{% endfor %}
+  </nav>
+  <div class="sfoot"><div><span class="dot"></span><span class="lbl">AES-256-GCM active</span></div><div class="lbl" style="margin-top:4px">Version 1.0.0</div></div>
+</aside>
+<div class="ov" id="ov"></div>
+
+<div class="main">
+  <header class="top">
+    <button class="ib" id="tog" aria-label="Toggle sidebar">{{ ic('menu') }}</button>
+    <div class="crumb">SecureVault / <b>{{ title }}</b></div>
+  </header>
+  <main class="wrap">
+
+  {% if page=='dashboard' %}
+  <section class="card hero">
+    <h1>Your Files. Your Privacy. Your Control.</h1>
+    <p>Protect sensitive files with authenticated AES-256-GCM encryption. Your password never leaves your session and files are never stored on the server.</p>
+    <div class="row"><a class="btn pri" href="/encrypt">{{ ic('lock') }}Encrypt a File</a><a class="btn" href="/decrypt">{{ ic('unlock') }}Decrypt a File</a></div>
+  </section>
+  <div class="grid g4">
+    <div class="card stat hov"><div class="ico">{{ ic('lock') }}</div><div><div class="n" data-s="enc">0</div>Total Encrypted Files</div></div>
+    <div class="card stat hov"><div class="ico">{{ ic('unlock') }}</div><div><div class="n" data-s="dec">0</div>Total Decrypted Files</div></div>
+    <div class="card stat hov"><div class="ico">{{ ic('history') }}</div><div><div class="n"><span data-s="ok">0</span> / <span data-s="total">0</span></div>Successful Operations</div></div>
+    <div class="card stat hov"><div class="ico">{{ ic('security') }}</div><div><div class="n" style="font-size:18px">Protected</div>AES-256-GCM active</div></div>
+  </div>
+  <div class="grid g2">
+    <div class="card"><div class="row sp"><h2>Recent Activity</h2><a class="btn" href="/history">View all</a></div><div class="tw" id="recent" style="margin-top:12px"></div></div>
+    <div class="card"><h2>Security Information</h2><p style="margin:8px 0">Every file is protected with:</p>
+      <p><b style="color:var(--h)">AES-256-GCM</b> authenticated encryption<br><b style="color:var(--h)">Scrypt</b> password-based key derivation<br><b style="color:var(--h)">Random salt &amp; nonce</b> for every file</p><br><a class="btn" href="/security">Learn how it works</a></div>
+  </div>
+  <div class="grid g3">
+    <a href="/encrypt" class="card hov"><div class="ico">{{ ic('lock') }}</div><h3 style="margin-top:12px">Encrypt</h3>Protect a file with a password.</a>
+    <a href="/decrypt" class="card hov"><div class="ico">{{ ic('unlock') }}</div><h3 style="margin-top:12px">Decrypt</h3>Restore an encrypted file.</a>
+    <a href="/history" class="card hov"><div class="ico">{{ ic('history') }}</div><h3 style="margin-top:12px">History</h3>Review past operations.</a>
+  </div>
+
+  {% elif page=='encrypt' %}
+  <div class="head"><h1>Secure Your Files</h1><p>Files are encrypted with AES-256-GCM. The key is derived from your password, and any tampering is detected on decryption. Max {{ max_mb }} MB.</p></div>
+  {{ tool('encrypt') }}
+
+  {% elif page=='decrypt' %}
+  <div class="head"><h1>Decrypt Your Files</h1><p>Select a file encrypted by SecureVault and enter its password to restore the original.</p></div>
+  {{ tool('decrypt') }}
+
+  {% elif page=='history' %}
+  <div class="head row sp"><div><h1>File History</h1><p>Metadata only. File contents and passwords are never logged.</p></div><button class="btn dng" data-clear>{{ ic('trash') }}Clear History</button></div>
+  <div class="card">
+    <div class="row" style="margin-bottom:16px"><div class="field" style="flex:1;min-width:200px"><input class="inp" id="q" placeholder="Search file name"><span class="ib" style="border:0;pointer-events:none;position:absolute;right:4px;top:4px">{{ ic('search') }}</span></div>
+    <select class="inp" id="f"><option value="">All operations</option><option value="encrypt">Encryption</option><option value="decrypt">Decryption</option></select></div>
+    <div class="tw" id="hist"></div>
+  </div>
+
+  {% elif page=='security' %}
+  <div class="head"><h1>Security Overview</h1><p>How SecureVault protects your files.</p></div>
+  <div class="card" style="margin-bottom:16px"><h2>Encryption flow</h2><div class="flow"><span>Password</span><em>+</em><span>Random salt</span><em>&rarr;</em><span>Scrypt</span><em>&rarr;</em><span>256-bit key</span><em>&rarr;</em><span>AES-GCM + nonce</span><em>&rarr;</em><span>Ciphertext + tag</span></div></div>
+  <div class="grid g3">
+    {% for t,d in [('AES-256-GCM','A 256-bit block cipher in Galois/Counter Mode. It encrypts and authenticates in one step.'),('Scrypt key derivation','Turns your password into a key using a deliberately slow, memory-hard function that resists brute force.'),('Random salt','16 random bytes per file, so the same password produces a different key every time.'),('Random nonce','12 random bytes per encryption. A nonce must never repeat with the same key.'),('Authentication tag','A 16-byte tag checked on decryption. Any modification makes decryption fail.'),('Data integrity','Tampered or corrupted files are rejected instead of producing wrong output.'),('Password protection','The password is never stored. Without it the file cannot be recovered, so keep it safe.')] %}
+    <div class="card hov"><div class="ico">{{ ic('security') }}</div><h3 style="margin:12px 0 4px">{{t}}</h3>{{d}}</div>{% endfor %}
+  </div>
+
+  {% elif page=='settings' %}
+  <div class="head"><h1>Settings</h1></div>
+  <div class="card">
+    <div class="set"><div><b>Theme</b><br>Choose how SecureVault looks.</div><select class="inp" id="theme"><option value="light">Light</option><option value="dark">Dark</option><option value="system">System</option></select></div>
+    <div class="set"><div><b>File size limit</b><br>Maximum upload size per file.</div><span class="bdg">{{ max_mb }} MB</span></div>
+    <div class="set"><div><b>Application</b><br>SecureVault version 1.0.0 (Flask)</div></div>
+    <div class="set"><div><b>Security</b><br>AES-256-GCM, Scrypt (N=2^15, r=8, p=1), random 16-byte salt, random 12-byte nonce.</div></div>
+    <div class="set"><div><b>Clear history</b><br>Remove all logged operations.</div><button class="btn dng" data-clear>{{ ic('trash') }}Clear History</button></div>
+  </div>
+  {% endif %}
+  </main>
+</div>
+
+<div class="modal" id="modal"><div class="card"><h2>Clear history?</h2><p>This permanently removes all logged operations. Your files are not affected.</p>
+<div class="row" style="justify-content:flex-end"><button class="btn" id="no">Cancel</button><button class="btn dng" id="yes">Clear History</button></div></div></div>
+<div class="toasts" id="toasts"></div>
+<script src="{{ url_for('static', filename='app.js') }}"></script>
+</body></html>
