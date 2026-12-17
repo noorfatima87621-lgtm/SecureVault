@@ -1,0 +1,40 @@
+@keyframes up{from{opacity:0;transform:translateY(18px)}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes bob{50%{transform:translateY(-8px)}}
+@keyframes gp{50%{background-position:100% 50%}}
+@keyframes shine{to{transform:translateX(100%)}}
+@keyframes pulse{70%{box-shadow:0 0 0 12px rgba(99,91,255,0)}}
+@keyframes draw{to{stroke-dashoffset:0}}
+@keyframes glow{0%,24%,100%{background:var(--soft);color:var(--h);transform:none}8%,16%{background:var(--ac);color:#fff;transform:translateY(-3px)}}
+@keyframes blink{50%{opacity:.2}}
+.wrap>*,.grid>*{animation:up .6s cubic-bezier(.2,.7,.2,1) both}
+.wrap>:nth-child(2){animation-delay:.1s}.wrap>:nth-child(3){animation-delay:.2s}.wrap>:nth-child(4){animation-delay:.3s}
+.grid>:nth-child(2){animation-delay:.08s}.grid>:nth-child(3){animation-delay:.16s}.grid>:nth-child(4){animation-delay:.24s}
+.hero{position:relative;overflow:hidden;min-height:220px;background:linear-gradient(120deg,#0F172A,#1E1B4B,#312E81,#1E3A8A);background-size:300% 300%;animation:gp 14s ease infinite,up .6s both}
+.hero:before{content:"";position:absolute;width:340px;height:340px;right:-70px;top:-110px;background:radial-gradient(circle,rgba(99,91,255,.5),transparent 70%);animation:bob 6s ease-in-out infinite}
+.hero>*{position:relative}.hero p,.hero h1{max-width:540px}
+.art{width:220px;height:220px}.hero .art{position:absolute;right:32px;top:50%;margin-top:-110px}
+.head{position:relative}.head .art{position:absolute;right:0;top:-14px;width:120px;height:120px}
+.art .r1{transform-origin:120px 120px;animation:spin 28s linear infinite}.art .r2{transform-origin:120px 120px;animation:spin 18s linear infinite reverse}
+.art .sh{animation:bob 4s ease-in-out infinite}.art .f1{animation:bob 5s ease-in-out infinite}.art .f2{animation:bob 6s ease-in-out infinite reverse}
+.art .dt{animation:blink 2s ease-in-out infinite}.art .dt:nth-of-type(2n){animation-delay:.7s}
+.logo{box-shadow:0 0 0 0 rgba(99,91,255,.5);animation:pulse 3s infinite}
+.i{transition:transform .2s}.nav a:hover .i{transform:translateX(3px) scale(1.12)}
+.hov:hover{box-shadow:0 14px 32px rgba(99,91,255,.2)}.hov:hover .ico{background:var(--ac);color:#fff}.ico{transition:.25s}
+.pri{position:relative;overflow:hidden;background:linear-gradient(135deg,#635BFF,#3B82F6);border:0}
+.pri:after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.4) 50%,transparent 70%);transform:translateX(-100%)}
+.pri:hover:after{animation:shine .7s}.pri:hover{background:linear-gradient(135deg,#524AE8,#2563EB);color:#fff}
+.dz .ico{animation:bob 3s ease-in-out infinite}.dz.over .ico{background:var(--ac);color:#fff}
+.finfo.on,.res.on{animation:up .4s both}
+.flow span{animation:glow 6s infinite}.flow span:nth-of-type(2){animation-delay:1s}.flow span:nth-of-type(3){animation-delay:2s}.flow span:nth-of-type(4){animation-delay:3s}.flow span:nth-of-type(5){animation-delay:4s}
+.hex{display:none;font:11px Consolas,monospace;color:var(--ac);word-break:break-all;margin-top:12px;max-height:48px;overflow:hidden}.hex.on{display:block}
+.ck{width:22px;height:22px;stroke:var(--ok);fill:none;stroke-width:3;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:24;stroke-dashoffset:24;animation:draw .5s .1s forwards;vertical-align:-5px;margin-right:6px}
+@media(max-width:760px){.hero .art{display:none}.head .art{width:70px;height:70px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
+
+/* fix: keep the page-header logo clear of the text and never clipped */
+.head{padding-right:150px;min-height:110px}
+.head .art{top:0;right:0;width:112px;height:112px;overflow:visible;pointer-events:none;z-index:0}
+.head h1,.head p{position:relative;z-index:1}
+.art{overflow:visible}.art .r1,.art .r2,.art .sh,.art .f1,.art .f2{transform-box:view-box;will-change:transform}
+@media(max-width:760px){.head{padding-right:84px;min-height:72px}.head .art{width:64px;height:64px}}

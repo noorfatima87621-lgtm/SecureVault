@@ -1,4 +1,11 @@
 {% macro ic(n) %}<svg class="i"><use href="#{{n}}"/></svg>{% endmacro %}
+{% macro art() %}<svg class="art" viewBox="0 0 240 240" aria-hidden="true"><defs><linearGradient id="gg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8B85FF"/><stop offset="1" stop-color="#3B82F6"/></linearGradient></defs>
+<circle class="r1" cx="120" cy="120" r="108" fill="none" stroke="#818CF8" stroke-opacity=".45" stroke-dasharray="3 9"/>
+<circle class="r2" cx="120" cy="120" r="86" fill="none" stroke="#60A5FA" stroke-opacity=".5" stroke-width="2" stroke-dasharray="36 14"/>
+<g class="sh"><path d="M120 40l56 20v46c0 38-24 62-56 76-32-14-56-38-56-76V60z" fill="url(#gg)"/><rect x="100" y="104" width="40" height="34" rx="6" fill="#fff"/><path d="M108 104v-9a12 12 0 0 1 24 0v9" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round"/><circle cx="120" cy="121" r="5" fill="#4F46E5"/></g>
+<g class="f1"><rect x="10" y="44" width="28" height="34" rx="5" fill="#fff" fill-opacity=".12" stroke="#A5B4FC"/><path d="M16 56h16M16 63h16M16 70h10" stroke="#A5B4FC" stroke-width="2"/></g>
+<g class="f2"><rect x="202" y="156" width="28" height="34" rx="5" fill="#fff" fill-opacity=".12" stroke="#93C5FD"/><path d="M208 168h16M208 175h16M208 182h10" stroke="#93C5FD" stroke-width="2"/></g>
+<circle class="dt" cx="40" cy="170" r="4" fill="#818CF8"/><circle class="dt" cx="200" cy="52" r="4" fill="#60A5FA"/><circle class="dt" cx="120" cy="226" r="3" fill="#A5B4FC"/></svg>{% endmacro %}
 {% macro tool(mode) %}
 <div class="card tool" data-mode="{{mode}}">
   <div class="dz" tabindex="0">
@@ -12,7 +19,7 @@
   <div class="field"><input class="inp pw" id="pw-{{mode}}" type="password" autocomplete="off" placeholder="Enter password"><button type="button" class="ib eye" aria-label="Show password">{{ ic('eye') }}</button></div>
   {% if mode=='encrypt' %}<div class="meter"><i></i></div><div class="st" style="height:18px;font-size:12px"></div>{% endif %}
   <div style="margin-top:20px"><button class="btn pri go" type="button">{{ ic('lock' if mode=='encrypt' else 'unlock') }}<span>{{ 'Encrypt File' if mode=='encrypt' else 'Decrypt File' }}</span></button></div>
-  <div class="prog"><i></i></div>
+  <div class="prog"><i></i></div><div class="hex"></div>
   <div class="res"><div class="m"></div><a class="btn pri dl">{{ ic('download') }}<span>{{ 'Download Encrypted File' if mode=='encrypt' else 'Download Original File' }}</span></a></div>
 </div>
 {% endmacro %}
@@ -22,7 +29,7 @@
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{{ title }} - SecureVault</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}"><link rel="stylesheet" href="{{ url_for('static', filename='anim.css') }}">
 <script>try{var t=localStorage.getItem("sv-theme")||"light";if(t=="system")t=matchMedia("(prefers-color-scheme:dark)").matches?"dark":"light";document.documentElement.dataset.theme=t;if(localStorage.getItem("sv-col")=="1")document.documentElement.classList.add("c0")}catch(e){}</script>
 </head>
 <body>
@@ -61,7 +68,7 @@
   <main class="wrap">
 
   {% if page=='dashboard' %}
-  <section class="card hero">
+  <section class="card hero">{{ art() }}
     <h1>Your Files. Your Privacy. Your Control.</h1>
     <p>Protect sensitive files with authenticated AES-256-GCM encryption. Your password never leaves your session and files are never stored on the server.</p>
     <div class="row"><a class="btn pri" href="/encrypt">{{ ic('lock') }}Encrypt a File</a><a class="btn" href="/decrypt">{{ ic('unlock') }}Decrypt a File</a></div>
@@ -84,11 +91,11 @@
   </div>
 
   {% elif page=='encrypt' %}
-  <div class="head"><h1>Secure Your Files</h1><p>Files are encrypted with AES-256-GCM. The key is derived from your password, and any tampering is detected on decryption. Max {{ max_mb }} MB.</p></div>
+  <div class="head">{{ art() }}<h1>Secure Your Files</h1><p>Files are encrypted with AES-256-GCM. The key is derived from your password, and any tampering is detected on decryption. Max {{ max_mb }} MB.</p></div>
   {{ tool('encrypt') }}
 
   {% elif page=='decrypt' %}
-  <div class="head"><h1>Decrypt Your Files</h1><p>Select a file encrypted by SecureVault and enter its password to restore the original.</p></div>
+  <div class="head">{{ art() }}<h1>Decrypt Your Files</h1><p>Select a file encrypted by SecureVault and enter its password to restore the original.</p></div>
   {{ tool('decrypt') }}
 
   {% elif page=='history' %}
